@@ -1,0 +1,49 @@
+{
+  "name": "altitude",
+  "version": "1.0.0",
+  "description": "Altitude — Ambient flight focus timer",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "build:mac": "electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "rcedit": "^5.0.2"
+  },
+  "build": {
+    "appId": "com.altitude.app",
+    "productName": "Altitude",
+    "afterPack": "./afterPack.js",
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico",
+      "signAndEditExecutable": false
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "arch": [
+        "universal"
+      ],
+      "icon": "icon.png",
+      "category": "public.app-category.productivity"
+    },
+    "nsis": {
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "*.png",
+      "data/**/*"
+    ]
+  }
+}
